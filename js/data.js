@@ -12,7 +12,7 @@
  * Đã cập nhật mô hình hành chính mới: <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span> trực thuộc tỉnh Sơn La.
  */
 
-const APP_DATA = {
+var APP_DATA = window.APP_DATA = {
   agency: {
     partyCommittee: "ĐẢNG BỘ <span class="whitespace-nowrap">XÃ&nbsp;MƯỜNG&nbsp;LẦM</span> - TỈNH SƠN LA",
     steeringCommittee: "BAN CÔNG TÁC 35 <span class="whitespace-nowrap">XÃ&nbsp;MƯỜNG&nbsp;LẦM</span>",

@@ -168,13 +168,29 @@ class MuongLamApp {
   // NẠP DANH SÁCH 15 BẢN VÀO DROPDOWN BIỂU MẪU PHẢN ÁNH
   populateVillageDropdown() {
     const select = document.getElementById('reportVillage');
-    if (!select || !this.data.officialVillages) return;
+    if (!select) return;
+
+    // Danh sách chuẩn xác 15 bản hành chính xã Mường Lầm
+    const villages = (this.data && this.data.officialVillages && this.data.officialVillages.length > 0)
+      ? this.data.officialVillages
+      : (window.APP_DATA && window.APP_DATA.officialVillages) || [
+        "Bản Lốm Hỏm", "Bản Hịa", "Bản Mường Nưa", "Bản Mường Tợ", "Bản Lấu Ngày",
+        "Bản Phèn Sàng", "Bản Củ Luông", "Bản Đứa Lốc", "Bản Tặng Sỏn", "Bản Huổi Lếch",
+        "Bản Núa Cốc", "Bản Phá Thóng", "Bản Hin Phẩng", "Bản Tỉa Pặt", "Bản Nà Tấu"
+      ];
+
+    // Lưu lại giá trị hiện tại nếu người dùng đã bấm chọn
+    const currentVal = select.value;
 
     select.innerHTML = `
-      <option value="">-- Chọn bản xảy ra sự việc (hoặc nơi bà con sinh sống) --</option>
-      ${this.data.officialVillages.map(v => `<option value="${v}">${v}</option>`).join('')}
-      <option value="Không nêu cụ thể / Khác / Ẩn danh">Không nêu cụ thể / Khác / Ẩn danh khu vực</option>
+      <option value="">-- Chọn bản nơi cư trú / xảy ra sự việc --</option>
+      ${villages.map(v => `<option value="${v}">${v}</option>`).join('')}
+      <option value="Không nêu cụ thể / Gửi ẩn danh">Không nêu cụ thể / Gửi ẩn danh</option>
     `;
+
+    if (currentVal) {
+      select.value = currentVal;
+    }
   }
 
   // 2.5 HIỂN THỊ ĐƯỜNG DÂY NÓNG CHỈ HUY CÔNG AN XÃ MƯỜNG LẦM
@@ -861,7 +877,7 @@ class MuongLamApp {
   }
 
   handleReportSubmit() {
-    const village = document.getElementById('reportVillage')?.value || 'Không nêu cụ thể';
+    const village = document.getElementById('reportVillage')?.value || 'Không nêu cụ thể / Gửi ẩn danh';
     const category = document.getElementById('reportCategory')?.value;
     const platform = document.getElementById('reportPlatform')?.value;
     const link = document.getElementById('reportLink')?.value.trim() || '';

@@ -579,8 +579,8 @@
     <!-- =========================================================================
          KHU VỰC 5: BIỂU MẪU PHẢN ÁNH THÔNG TIN XẤU ĐỘC / TIN GIẢ
          ========================================================================= -->
-    <section id="report-form" class="scroll-mt-20">
-      <div class="bg-gradient-to-br from-white via-red-50/30 to-amber-50/20 rounded-3xl p-6 sm:p-10 border-2 border-red-300 shadow-lg">
+    <section id="report-form" class="scroll-mt-20 overflow-visible">
+      <div class="bg-gradient-to-br from-white via-red-50/30 to-amber-50/20 rounded-3xl p-6 sm:p-10 border-2 border-red-300 shadow-lg relative overflow-visible">
         
         <div class="max-w-4xl mx-auto">
           <div class="text-center mb-6">
@@ -629,14 +629,38 @@
           <!-- Form nhập liệu -->
           <form id="reportForm" class="space-y-5">
             
-            <!-- Ô CHỌN BẢN (15 BẢN CHÍNH THỨC CỦA XÃ MƯỜNG LẦM) -->
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">
-                1. Khu vực / Bản xảy ra sự việc (hoặc nơi cư trú của bà con) <span class="text-red-500">*</span>
+            <!-- Ô CHỌN BẢN (ĐẦY ĐỦ 15 BẢN CHÍNH THỨC CỦA XÃ MƯỜNG LẦM & TÙY CHỌN ẨN DANH) -->
+            <div class="relative z-30 pointer-events-auto">
+              <label for="reportVillage" class="block text-xs font-bold text-slate-700 uppercase mb-1.5 flex items-center justify-between">
+                <span>1. Khu vực / Bản xảy ra sự việc (hoặc nơi cư trú của bà con) <span class="text-red-500">*</span></span>
+                <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">15 bản Mường Lầm</span>
               </label>
-              <select id="reportVillage" class="w-full bg-white rounded-xl p-3 border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none font-semibold text-slate-800">
-                <!-- Nạp tự động từ officialVillages trong data.js -->
-              </select>
+              <div class="relative">
+                <select id="reportVillage" name="village" required class="w-full bg-white rounded-xl p-3.5 pr-10 border-2 border-slate-300 hover:border-red-500 focus:border-red-600 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none font-semibold text-slate-800 cursor-pointer pointer-events-auto relative z-30 shadow-sm transition">
+                  <option value="">-- Chọn bản nơi cư trú / xảy ra sự việc --</option>
+                  <option value="Bản Lốm Hỏm">Bản Lốm Hỏm</option>
+                  <option value="Bản Hịa">Bản Hịa</option>
+                  <option value="Bản Mường Nưa">Bản Mường Nưa</option>
+                  <option value="Bản Mường Tợ">Bản Mường Tợ</option>
+                  <option value="Bản Lấu Ngày">Bản Lấu Ngày</option>
+                  <option value="Bản Phèn Sàng">Bản Phèn Sàng</option>
+                  <option value="Bản Củ Luông">Bản Củ Luông</option>
+                  <option value="Bản Đứa Lốc">Bản Đứa Lốc</option>
+                  <option value="Bản Tặng Sỏn">Bản Tặng Sỏn</option>
+                  <option value="Bản Huổi Lếch">Bản Huổi Lếch</option>
+                  <option value="Bản Núa Cốc">Bản Núa Cốc</option>
+                  <option value="Bản Phá Thóng">Bản Phá Thóng</option>
+                  <option value="Bản Hin Phẩng">Bản Hin Phẩng</option>
+                  <option value="Bản Tỉa Pặt">Bản Tỉa Pặt</option>
+                  <option value="Bản Nà Tấu">Bản Nà Tấu</option>
+                  <option value="Không nêu cụ thể / Gửi ẩn danh">Không nêu cụ thể / Gửi ẩn danh</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-500 z-40">
+                  <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </div>
+              </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
