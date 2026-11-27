@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang Thông Tin Tuyên Truyền & Kết Nối Bình Yên - Ban Công Tác 35 Xã Mường Lầm, Tỉnh Sơn La</title>
+  
+  <!-- Favicon Biểu tượng Cờ Đảng - Cờ Tổ quốc chính thức -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo-muong-lam.png">
+
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brandRed: '#DA251D',
+            brandRedDark: '#B91C1C',
+            brandRedDeep: '#991B1B',
+            brandGold: '#F59E0B',
+            brandGoldLight: '#FDE047',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans pb-16 md:pb-0">
+
+  <!-- =========================================================================
+       1. THANH TIÊU ĐỀ HÀNH CHÍNH & TRỢ NĂNG (TOP ACCESSIBILITY BAR)
+       ========================================================================= -->
+  <div class="bg-brandRedDeep text-white text-xs border-b border-red-800/60 py-1.5 px-3 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-slate-200">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-medium hidden sm:inline">Cổng TTĐT chính thống:</span>
+        <span class="font-bold text-white tracking-wide">ĐẢNG ỦY <span class="whitespace-nowrap">XÃ&nbsp;MƯỜNG&nbsp;LẦM</span> - TỈNH&nbsp;SƠN&nbsp;LA</span>
+      </div>
+
+      <!-- Công cụ trợ năng: Chữ cỡ lớn & Chọn ngôn ngữ -->
+      <div class="flex items-center gap-3">
+        <!-- Chế độ Chữ Lớn Cho Người Cao Tuổi -->
+        <button id="toggleFontSizeBtn" class="px-2.5 py-1 rounded bg-red-900/80 hover:bg-red-800 border border-red-700/60 text-white font-bold flex items-center gap-1 transition text-[11px]" title="Chế độ chữ to cho người già đọc dễ">
+          <span>A/A+</span>
+          <span class="hidden md:inline">Chữ cỡ lớn</span>
+        </button>
+
+        <!-- Nút chọn ngôn ngữ -->
+        <div class="flex items-center bg-red-900/60 rounded p-0.5 border border-red-700/60 text-[11px]">
+          <button class="lang-btn px-2 py-0.5 rounded transition bg-red-700 text-white font-bold" data-lang="vi">
+            Tiếng Việt
+          </button>
+          <button class="lang-btn px-2 py-0.5 rounded transition text-slate-300 hover:bg-red-800" data-lang="thai">
+            Tiếng Thái
+          </button>
+          <button class="lang-btn px-2 py-0.5 rounded transition text-slate-300 hover:bg-red-800" data-lang="hmong">
+            Hmoob
+          </button>
+        </div>
+
+        <!-- Tra cứu phản ánh cá nhân -->
+        <button id="openMyReportsBtn" class="text-amber-300 hover:text-white font-bold text-[11px] flex items-center gap-1 transition ml-1" title="Xem trạng thái các phản ánh bạn đã gửi">
+          <span>🔒 Tra cứu phản ánh</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. BANNER CHÍNH - LOGO ĐẢNG & TÊN ĐƠN VỊ HÀNH CHÍNH
+       ========================================================================= -->
+  <header class="bg-gradient-to-r from-brandRed via-red-700 to-brandRedDark text-white shadow-md relative overflow-hidden">
+    <!-- Dải hoa văn thổ cẩm Tây Bắc chạy dọc đỉnh -->
+    <div class="h-1.5 w-full brocade-border"></div>
+
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 relative z-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-5">
+        
+        <!-- Logo & Cơ quan chủ quản -->
+        <div class="flex items-center gap-3 sm:gap-5 text-center md:text-left">
+          
+          <!-- KHUNG BIỂU TƯỢNG CỜ ĐẢNG - CỜ TỔ QUỐC CHÍNH THỨC (GIỮ NGUYÊN TỶ LỆ, SẮC NÉT) -->
+          <div class="relative flex-shrink-0">
+            <div class="h-10 sm:h-14 px-2 sm:px-3 bg-white rounded-xl shadow-lg border-2 border-amber-300 flex items-center justify-center">
+              <img src="assets/logo-muong-lam.png" alt="Biểu tượng Cờ Đảng - Cờ Tổ quốc" class="h-8 sm:h-12 w-auto max-w-[120px] object-contain">
+            </div>
+          </div>
+
+          <div>
+            <div class="title-header-agency font-extrabold tracking-wider text-amber-200 uppercase">
+              ĐẢNG ỦY <span class="whitespace-nowrap">XÃ&nbsp;MƯỜNG&nbsp;LẦM</span> - TỈNH&nbsp;SƠN&nbsp;LA
+            </div>
+            <h1 class="title-header-main font-black uppercase tracking-tight text-white mt-0.5 text-shadow">
+              BAN CÔNG TÁC 35 <span class="whitespace-nowrap">XÃ&nbsp;MƯỜNG&nbsp;LẦM</span>
+            </h1>
+            <div class="text-xs sm:text-sm text-yellow-300 font-bold italic mt-1 flex items-center justify-center md:justify-start gap-1.5 flex-wrap">
+              <span>★</span>
+              <span>"Lấy cái đẹp dẹp cái xấu - Giữ vững bình yên 15 bản làng"</span>
+              <span>★</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hotline khẩn cấp & Tìm kiếm -->
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 w-full md:w-auto">
+          <!-- Hộp tìm kiếm nhanh thời gian thực -->
+          <div class="relative w-full sm:w-64">
+            <input type="text" id="quickSearchInput" placeholder="Tìm tin giả, gương sáng, tên bản..." class="w-full bg-white/95 text-slate-800 placeholder-slate-400 text-xs sm:text-sm rounded-xl pl-9 pr-3 py-2 border border-red-300 focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+
+          <!-- Nút gọi khẩn cấp Công an xã -->
+          <a href="tel:0862712987" class="w-full sm:w-auto px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-900 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition transform hover:-translate-y-0.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
+            <span>Hotline Trưởng Công an xã: <span class="whitespace-nowrap">0862.712.987</span></span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       3. THANH THÔNG BÁO KHẨN CẤP (BREAKING NEWS TICKER)
+       ========================================================================= -->
+  <div class="bg-amber-100 border-b border-amber-300 text-amber-950 py-2 px-4 text-xs font-semibold">
+    <div class="max-w-7xl mx-auto flex items-center gap-2">
+      <span class="px-2 py-0.5 rounded bg-red-600 text-white font-extrabold text-[10px] uppercase flex-shrink-0 flex items-center gap-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+        CẢNH BÁO
+      </span>
+      <div class="overflow-hidden whitespace-nowrap flex-1">
+        <div class="inline-block animate-marquee">
+          📢 Cảnh báo thủ đoạn mạo danh cán bộ nhắn tin nhận tiền trợ cấp DTTS để lừa cài app độc tại Bản Phá Thóng, Bản Núa Cốc • Tuyệt đối không cung cấp mã OTP ngân hàng cho bất kỳ ai • Báo ngay cho Công an <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span>: 0862.712.987 (Đ/c Trưởng Công an xã) khi phát hiện dấu hiệu lừa đảo!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       4. THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY NAVBAR)
+       ========================================================================= -->
+  <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur shadow-sm border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-14">
+      
+      <!-- Menu Links Desktop -->
+      <div class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs xl:text-sm font-bold text-slate-700">
+        <a href="#factcheck" class="px-3 py-2 rounded-lg hover:text-red-700 hover:bg-red-50 transition flex items-center gap-1.5">
+          <span class="text-base text-red-600">🛡️</span>
+          <span>Tin Nóng & Fact-Check</span>
+        </a>
+        <a href="#rolemodels" class="px-3 py-2 rounded-lg hover:text-red-700 hover:bg-red-50 transition flex items-center gap-1.5">
+          <span class="text-base text-amber-600">🌟</span>
+          <span>Gương Sáng <span class="whitespace-nowrap">Mường&nbsp;Lầm</span></span>
+        </a>
+        <a href="#multimedia" class="px-3 py-2 rounded-lg hover:text-red-700 hover:bg-red-50 transition flex items-center gap-1.5">
+          <span class="text-base text-blue-600">📻</span>
+          <span>Phát Thanh & Tờ Rơi</span>
+        </a>
+        <a href="#villages" class="px-3 py-2 rounded-lg hover:text-red-700 hover:bg-red-50 transition flex items-center gap-1.5">
+          <span class="text-base text-emerald-600">📱</span>
+          <span>Zalo 15 Bản Làng</span>
+        </a>
+        <a href="#hotlines" class="px-3 py-2 rounded-lg hover:text-red-700 hover:bg-red-50 transition flex items-center gap-1.5">
+          <span class="text-base text-purple-600">☎️</span>
+          <span>Đường Dây Nóng</span>
+        </a>
+      </div>
+
+      <!-- Nút Gửi phản ánh nổi bật -->
+      <a href="#report-form" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+        <span class="text-amber-300">✍️</span>
+        <span>Gửi Phản Ánh Tin Giả (Ẩn danh)</span>
+      </a>
+
+      <!-- Hamburger Button Mobile -->
+      <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Mở menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobileDrawer" class="fixed inset-y-0 right-0 z-50 w-72 bg-white shadow-2xl p-5 transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+        <div class="flex items-center gap-2">
+          <div class="h-8 px-1.5 bg-white rounded border border-amber-300 flex items-center justify-center">
+            <img src="assets/logo-muong-lam.png" alt="Logo Đảng" class="h-6 w-auto object-contain">
+          </div>
+          <div class="font-bold text-slate-900 text-xs"><span class="whitespace-nowrap">MƯỜNG&nbsp;LẦM</span> - SƠN LA</div>
+        </div>
+        <button id="closeDrawerBtn" class="p-1 rounded-lg text-slate-500 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-2 py-4 text-sm font-semibold text-slate-700">
+        <a href="#factcheck" class="mobile-nav-link block p-2.5 rounded-lg hover:bg-red-50 hover:text-red-700">
+          🛡️ Cảnh Báo Tin Giả (Fact-Check)
+        </a>
+        <a href="#rolemodels" class="mobile-nav-link block p-2.5 rounded-lg hover:bg-red-50 hover:text-red-700">
+          🌟 Gương Sáng <span class="whitespace-nowrap">Mường&nbsp;Lầm</span>
+        </a>
+        <a href="#multimedia" class="mobile-nav-link block p-2.5 rounded-lg hover:bg-red-50 hover:text-red-700">
+          📻 Phát Thanh & Infographic
+        </a>
+        <a href="#villages" class="mobile-nav-link block p-2.5 rounded-lg hover:bg-red-50 hover:text-red-700">
+          📱 Zalo Kết Nối 15 Bản Làng
+        </a>
+        <a href="#hotlines" class="mobile-nav-link block p-2.5 rounded-lg hover:bg-red-50 hover:text-red-700">
+          ☎️ Danh Bạ Khẩn Cấp
+        </a>
+        <a href="#report-form" class="mobile-nav-link block p-2.5 rounded-lg bg-red-50 text-red-700 font-bold">
+          ✍️ Báo Cáo Tin Giả / Xấu Độc
+        </a>
+      </div>
+    </div>
+
+    <div class="pt-4 border-t border-slate-200">
+      <button id="toggleFontSizeBtnMobile" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-2 mb-2">
+        <span>A/A+ Bật/Tắt chữ to cho người già</span>
+      </button>
+      <div class="text-[11px] text-slate-400 text-center">
+        Ban Công tác 35 <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span>, tỉnh Sơn La
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       NỘI DUNG CHÍNH (MAIN CONTENT CONTAINER)
+       ========================================================================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 space-y-12">
+
+    <!-- CAM KẾT AN TOÀN & BẢO MẬT BAN CÔNG TÁC 35 (QUY ĐỊNH NGHIÊM NGẶT) -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-50 via-white to-amber-50 border border-red-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center flex-shrink-0 shadow-md">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 uppercase">
+            Cam Kết Bảo Mật Thông Tin & Đúng Tôn Chỉ Tuyên Truyền
+          </h2>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Trang thông tin chính thống của Ban Công tác 35 <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span>, tỉnh Sơn La. Bảo đảm an toàn danh tính 100% cho bà con 15 bản khi gửi phản ánh thông tin xấu độc.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+          ✓ An toàn tuyệt đối
+        </span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-300">
+          ✓ 15 bản bình yên
+        </span>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         KHU VỰC 1: TIN NÓNG & CẢNH BÁO TIN GIẢ (FACT-CHECK)
+         ========================================================================= -->
+    <section id="factcheck" class="scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b-2 border-red-600 gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-extrabold text-red-600 uppercase tracking-wider">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+            Phân khu Chức năng 01 • Xác thực thông tin
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 uppercase mt-1">
+            Tin Nóng & Cảnh Báo Tin Giả (Fact-Check)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Bảng đối chiếu trực quan 2 cột: <span class="text-red-600 font-bold">[TIN ĐỒN / XUYÊN TẠC]</span> vs <span class="text-emerald-700 font-bold">[SỰ THẬT CHÍNH THỐNG]</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+          <button class="fc-filter-btn px-3 py-1.5 rounded-lg bg-red-600 text-white shadow transition" data-category="all">
+            Tất cả cảnh báo
+          </button>
+          <button class="fc-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 hover:border-red-500 transition" data-category="Cảnh giác lừa đảo">
+            Chiêu trò lừa đảo
+          </button>
+          <button class="fc-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 hover:border-red-500 transition" data-category="Đất đai & Pháp luật">
+            Đất đai & Pháp luật
+          </button>
+          <button class="fc-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 hover:border-red-500 transition" data-category="An ninh & Tôn giáo">
+            An ninh & Tôn giáo
+          </button>
+        </div>
+      </div>
+
+      <!-- Danh sách thẻ Fact-Check -->
+      <div id="factCheckList" class="space-y-6"></div>
+
+      <!-- Trắc nghiệm mini đố vui tình huống nhận diện tin giả cho bà con -->
+      <div class="mt-8">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Sáng kiến nâng cao nhận thức cộng đồng 15 bản</div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         KHU VỰC 2: GƯƠNG SÁNG MƯỜNG LẦM (LAN TỎA TÍCH CỰC)
+         ========================================================================= -->
+    <section id="rolemodels" class="scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b-2 border-amber-500 gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-extrabold text-amber-600 uppercase tracking-wider">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            Phân khu Chức năng 02 • Lan tỏa điều tích cực
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 uppercase mt-1">
+            Gương Sáng <span class="whitespace-nowrap">Mường&nbsp;Lầm</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Mô hình phát triển kinh tế tại Bản Mường Nưa, Bản Hin Phẩng, Bản Đứa Lốc, Bản Mường Tợ, Bản Huổi Lếch (<span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span>, tỉnh Sơn La)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+          <button class="rm-filter-btn px-3 py-1.5 rounded-lg bg-amber-600 text-white shadow transition" data-ethnic="all">
+            Tất cả gương sáng
+          </button>
+          <button class="rm-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 hover:border-amber-500 transition" data-ethnic="Dân tộc Thái">
+            Dân tộc Thái
+          </button>
+          <button class="rm-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 hover:border-amber-500 transition" data-ethnic="Dân tộc Mông">
+            Dân tộc Mông
+          </button>
+          <button class="rm-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 hover:border-amber-500 transition" data-ethnic="Dân tộc Khơ Mú">
+            Khơ Mú
+          </button>
+        </div>
+      </div>
+
+      <!-- Danh sách thẻ Gương sáng (Grid 3 cột) -->
+      <div id="roleModelList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- =========================================================================
+         KHU VỰC 3: THƯ VIỆN TUYÊN TRUYỀN ĐA PHƯƠNG TIỆN
+         ========================================================================= -->
+    <section id="multimedia" class="scroll-mt-20">
+      <div class="mb-6 pb-4 border-b-2 border-blue-600">
+        <div class="flex items-center gap-2 text-xs font-extrabold text-blue-600 uppercase tracking-wider">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+          Phân khu Chức năng 03 • Đa phương tiện & Bản ngữ
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 uppercase mt-1">
+          Thư Viện Tuyên Truyền Đa Phương Tiện
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Chương trình phát thanh truyền thanh cơ sở bằng <strong class="text-red-700">Tiếng Phổ Thông, Tiếng Thái, Tiếng Mông</strong> và các cẩm nang Infographic dễ hiểu.
+        </p>
+      </div>
+
+      <!-- KHỐI MÁY PHÁT THANH TRUYỀN THANH CƠ SỞ (RADIO PLAYER) -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-red-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-red-500/30 mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-md text-xs font-black bg-red-600 text-white uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                  TIẾNG LOA BẢN LÀNG
+                </span>
+                <span id="audioCurrentLang" class="px-2 py-0.5 rounded text-xs font-bold text-white bg-red-600">
+                  Tiếng Phổ thông
+                </span>
+              </div>
+
+              <div class="flex items-end gap-1 h-6 px-2 py-1 bg-black/40 rounded-lg">
+                <div class="audio-bar h-2 bg-red-500"></div>
+                <div class="audio-bar h-4 bg-amber-400"></div>
+                <div class="audio-bar h-5 bg-red-500"></div>
+                <div class="audio-bar h-3 bg-amber-400"></div>
+                <div class="audio-bar h-6 bg-red-500"></div>
+                <div class="audio-bar h-2 bg-amber-400"></div>
+              </div>
+            </div>
+
+            <div>
+              <h3 id="audioCurrentTitle" class="text-lg sm:text-xl font-black text-amber-300 leading-snug">
+                Bản tin Phát thanh số 01: Nhận diện thủ đoạn lừa đảo chiếm đoạt tài sản
+              </h3>
+              <p id="audioCurrentSpeaker" class="text-xs text-slate-300 mt-1">
+                Ban Công tác 35 & Đài Truyền thanh <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span>, tỉnh Sơn La • 20/11/2026
+              </p>
+            </div>
+
+            <div>
+              <div id="audioProgressBar" class="w-full h-2 bg-slate-700 rounded-full overflow-hidden cursor-pointer relative">
+                <div id="audioProgressFill" class="h-full bg-gradient-to-r from-red-500 to-amber-400 rounded-full w-0 transition-all duration-150"></div>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1.5">
+                <span id="audioCurrentTime">00:00</span>
+                <span id="audioDuration">04:15</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <div class="flex items-center gap-3">
+                <button id="audioPrevBtn" class="p-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white transition shadow" title="Bài trước">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                  </svg>
+                </button>
+
+                <button id="audioPlayBtn" class="w-14 h-14 rounded-full bg-gradient-to-tr from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white flex items-center justify-center shadow-lg transition transform hover:scale-105" title="Phát / Tạm dừng">
+                  <svg id="audioPlayIcon" class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                  </svg>
+                  <svg id="audioPauseIcon" class="w-7 h-7 hidden" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                  </svg>
+                </button>
+
+                <button id="audioNextBtn" class="p-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white transition shadow" title="Bài sau">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </button>
+
+                <button id="audioSpeedBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-mono font-bold text-xs transition" title="Tốc độ phát">
+                  1.0x
+                </button>
+              </div>
+
+              <span class="text-xs text-slate-400 italic hidden sm:inline">
+                🔔 Có chuông phát thanh & phụ đề
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-black/40 rounded-2xl p-4 sm:p-5 border border-slate-700/80 max-h-64 overflow-y-auto">
+            <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-700 text-xs font-bold text-slate-300">
+              <span>📜 LỜI PHÁT THANH (TRANSCRIPT)</span>
+              <span class="text-[10px] text-amber-400">Tự động đồng bộ</span>
+            </div>
+            <div id="audioTranscriptContainer" class="text-xs text-slate-300 space-y-2"></div>
+          </div>
+
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-slate-800">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Chọn bản tin phát thanh theo ngôn ngữ:</div>
+          <div id="podcastListContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- DANH MỤC INFOGRAPHIC -->
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span>📊</span>
+          <span>Infographic & Cẩm Nang Tuyên Truyền Bỏ Túi Cho Bà Con</span>
+        </h3>
+        <div id="infographicList" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         KHU VỰC 4: KẾT NỐI NHANH VỚI CƠ SỞ (ĐẦY ĐỦ 15 BẢN HÀNH CHÍNH XÃ MƯỜNG LẦM)
+         ========================================================================= -->
+    <section id="villages" class="scroll-mt-20">
+      <div class="mb-6 pb-4 border-b-2 border-emerald-600 flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-extrabold text-emerald-600 uppercase tracking-wider">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+            Phân khu Chức năng 04 • Gắn kết thực chất cơ sở
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 uppercase mt-1">
+            Nhóm Zalo Kết Nối Bình Yên 15 Bản Làng
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Đầy đủ 15 bản chính thức của <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span>: quét mã QR hoặc bấm nút để tham gia nhóm Zalo an ninh do Trưởng bản và Công an xã điều hành.
+          </p>
+        </div>
+
+        <!-- Bộ lọc & Tìm kiếm nhanh trong 15 bản -->
+        <div class="flex items-center gap-2">
+          <span id="villageCountBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
+            15/15 bản
+          </span>
+          <div class="relative w-48 sm:w-60">
+            <input type="text" id="villageSearchInput" placeholder="Tìm tên bản trong 15 bản..." class="w-full bg-white text-slate-800 placeholder-slate-400 text-xs rounded-xl pl-8 pr-2.5 py-1.5 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-inner">
+            <span class="absolute left-2.5 top-1.5 text-slate-400 text-xs">🔍</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danh sách tên 15 bản dạng nhãn nhanh -->
+      <div class="mb-5 p-3 bg-slate-100/80 rounded-2xl border border-slate-200 text-xs flex flex-wrap items-center gap-1.5">
+        <span class="font-bold text-slate-700 mr-1">Danh sách 15 bản:</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">1. Bản Lốm Hỏm</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">2. Bản Hịa</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">3. Bản Mường Nưa</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">4. Bản Mường Tợ</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">5. Bản Lấu Ngày</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">6. Bản Phèn Sàng</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">7. Bản Củ Luông</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">8. Bản Đứa Lốc</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">9. Bản Tặng Sỏn</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">10. Bản Huổi Lếch</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">11. Bản Núa Cốc</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">12. Bản Phá Thóng</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">13. Bản Hin Phẩng</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">14. Bản Tỉa Pặt</span>
+        <span class="px-2 py-0.5 bg-white rounded-md border border-slate-200 text-slate-700">15. Bản Nà Tấu</span>
+      </div>
+
+      <!-- Grid 15 bản (Render động từ data.js) -->
+      <div id="villageZaloList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- =========================================================================
+         ĐƯỜNG DÂY NÓNG CÔNG AN XÃ MƯỜNG LẦM - CÔNG AN TỈNH SƠN LA
+         ========================================================================= -->
+    <section id="hotlines" class="scroll-mt-20 bg-gradient-to-br from-white via-red-50/40 to-amber-50/30 rounded-3xl p-6 sm:p-8 border-2 border-red-300 shadow-md">
+      
+      <!-- Tiêu đề đường dây nóng Chỉ huy Công an xã -->
+      <div class="mb-5 pb-4 border-b border-red-200">
+        <div class="flex items-center gap-2 mb-2 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded text-[11px] font-black bg-red-600 text-white uppercase tracking-wider flex items-center gap-1 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+            CÔNG KHAI 24/7
+          </span>
+          <span class="text-xs font-bold text-red-700 uppercase tracking-wide">CÔNG AN TỈNH SƠN LA • <span class="whitespace-nowrap">CÔNG&nbsp;AN&nbsp;XÃ&nbsp;MƯỜNG&nbsp;LẦM</span></span>
+        </div>
+        <h3 class="title-hotline-police font-black text-slate-900 uppercase">
+          ĐƯỜNG DÂY NÓNG <span class="whitespace-nowrap">CHỈ&nbsp;HUY&nbsp;CÔNG&nbsp;AN</span> <span class="whitespace-nowrap">XÃ&nbsp;MƯỜNG&nbsp;LẦM</span>
+        </h3>
+        <!-- Dòng giới thiệu chuẩn quy định -->
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mt-2 p-3.5 bg-white/90 rounded-2xl border border-red-200 shadow-xs italic">
+          "Để phục vụ công tác tiếp nhận, giải quyết tin báo, tố giác về tội phạm, phản ánh, kiến nghị của Nhân dân và kịp thời hỗ trợ các vấn đề liên quan đến an ninh, trật tự trên địa bàn, Công an <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span> công khai số điện thoại các đồng chí Chỉ huy Công an xã để các cơ quan, tổ chức và Nhân dân thuận tiện liên hệ khi cần thiết."
+        </p>
+      </div>
+
+      <!-- Danh sách 5 Thẻ Chỉ Huy Công an Xã (Contact Cards) -->
+      <div id="policeCommandersList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-6">
+        <!-- Render động từ app.js -->
+      </div>
+
+      <!-- Danh bạ các cơ quan liên quan khác -->
+      <div class="pt-5 border-t border-slate-200">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5">
+          <span>🏛️</span>
+          <span>Đường dây nóng cơ quan Đảng ủy - UBND & An ninh mạng:</span>
+        </div>
+        <div id="hotlinesList" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         KHU VỰC 5: BIỂU MẪU PHẢN ÁNH THÔNG TIN XẤU ĐỘC / TIN GIẢ
+         ========================================================================= -->
+    <section id="report-form" class="scroll-mt-20">
+      <div class="bg-gradient-to-br from-white via-red-50/30 to-amber-50/20 rounded-3xl p-6 sm:p-10 border-2 border-red-300 shadow-lg">
+        
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-6">
+            <span class="px-3 py-1 rounded-full text-xs font-black bg-red-100 text-red-700 uppercase tracking-wider inline-flex items-center gap-1.5 mb-2">
+              <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+              </svg>
+              <span>Phân khu Tiếp nhận 05 • Kênh Tiếp Nhận An Toàn</span>
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 uppercase tracking-tight">
+              Phản Ánh Thông Tin Xấu Độc & Tin Giả Mạo
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 max-w-xl mx-auto">
+              Khi phát hiện bài viết, video nghi vấn xuyên tạc chính sách, dụ dỗ việc làm trái phép hoặc lừa đảo, bà con hãy gửi ngay về Ban Công tác 35 <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span> để kịp thời thẩm tra, bóc gỡ.
+            </p>
+
+            <div class="mt-4 p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-xs text-emerald-900 flex items-center justify-center gap-2 max-w-lg mx-auto">
+              <span class="text-base">🛡️</span>
+              <span><strong>Cam kết bảo mật:</strong> Mọi thông tin gửi đi đều được mã hóa, không công khai danh tính người gửi.</span>
+            </div>
+          </div>
+
+          <!-- BẢNG LIÊN HỆ KHẨN CẤP CHỈ HUY CÔNG AN XÃ NGAY CẠNH BIỂU MẪU -->
+          <div class="mb-8 p-4 sm:p-5 bg-white rounded-2xl border-2 border-red-200 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center text-sm font-bold shadow">
+                  📞
+                </span>
+                <div>
+                  <h4 class="font-extrabold text-sm sm:text-base text-red-900 uppercase">
+                    Cần báo tin khẩn cấp? Gọi trực tiếp Chỉ huy Công an <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span>
+                  </h4>
+                  <p class="text-[11px] text-slate-500">Chạm để gọi ngay lập tức hoặc sao chép số</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 w-fit">
+                Trực tiếp 24/7
+              </span>
+            </div>
+            <div id="quickPoliceList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <!-- Render động 5 thẻ rút gọn từ app.js -->
+            </div>
+          </div>
+
+          <!-- Form nhập liệu -->
+          <form id="reportForm" class="space-y-5">
+            
+            <!-- Ô CHỌN BẢN (15 BẢN CHÍNH THỨC CỦA XÃ MƯỜNG LẦM) -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                1. Khu vực / Bản xảy ra sự việc (hoặc nơi cư trú của bà con) <span class="text-red-500">*</span>
+              </label>
+              <select id="reportVillage" class="w-full bg-white rounded-xl p-3 border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none font-semibold text-slate-800">
+                <!-- Nạp tự động từ officialVillages trong data.js -->
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Loại thông tin phản ánh -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                  2. Phân loại thông tin nghi vấn <span class="text-red-500">*</span>
+                </label>
+                <select id="reportCategory" class="w-full bg-white rounded-xl p-3 border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                  <option value="Lừa đảo chiếm đoạt tài sản & giả danh cán bộ">Lừa đảo chiếm đoạt tài sản & giả danh cán bộ</option>
+                  <option value="Xuyên tạc chính sách dân tộc, đất đai">Xuyên tạc chính sách dân tộc, đất đai</option>
+                  <option value="Dụ dỗ việc nhẹ lương cao / Xuất cảnh trái phép">Dụ dỗ việc nhẹ lương cao / Xuất cảnh trái phép</option>
+                  <option value="Tuyên truyền tà đạo, chia rẽ khối đoàn kết">Tuyên truyền tà đạo, chia rẽ khối đoàn kết</option>
+                  <option value="Tin giả xúc phạm uy tín tổ chức Đảng, chính quyền">Tin giả xúc phạm uy tín tổ chức Đảng, chính quyền</option>
+                  <option value="Khác">Nội dung xấu độc khác</option>
+                </select>
+              </div>
+
+              <!-- Nền tảng xuất hiện -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                  3. Xuất hiện trên nền tảng nào? <span class="text-red-500">*</span>
+                </label>
+                <select id="reportPlatform" class="w-full bg-white rounded-xl p-3 border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                  <option value="Facebook">Facebook (Bài viết / Nhóm / Tin nhắn)</option>
+                  <option value="Zalo">Zalo (Tin nhắn riêng / Nhóm lạ)</option>
+                  <option value="TikTok">TikTok (Video ngắn)</option>
+                  <option value="Tin nhắn SMS / Điện thoại">Tin nhắn SMS rác / Cuộc gọi lạ</option>
+                  <option value="YouTube">YouTube</option>
+                  <option value="Truyền miệng ở bản / Chợ">Truyền miệng tại bản / Chợ phiên</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Đường dẫn liên kết (URL) nếu có -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                4. Đường dẫn (Link) bài viết hoặc tài khoản nghi vấn (nếu có)
+              </label>
+              <input type="text" id="reportLink" placeholder="Dán link bài viết Facebook, TikTok hoặc website tại đây..." class="w-full bg-white rounded-xl p-3 border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none font-mono">
+            </div>
+
+            <!-- Mô tả nội dung -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                5. Mô tả tóm tắt nội dung thông tin xấu độc <span class="text-red-500">*</span>
+              </label>
+              <textarea id="reportContent" rows="4" required placeholder="Bà con vui lòng ghi rõ nội dung bài viết nói gì, đối tượng tự xưng là ai, yêu cầu điều gì..." class="w-full bg-white rounded-xl p-3 border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none leading-relaxed"></textarea>
+            </div>
+
+            <!-- Tải ảnh chụp màn hình bằng chứng -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                6. Tải ảnh chụp màn hình bằng chứng (khuyến khích)
+              </label>
+              <div class="border-2 border-dashed border-slate-300 hover:border-red-500 rounded-2xl p-4 text-center cursor-pointer bg-white transition relative">
+                <input type="file" id="reportProofFile" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                <div class="flex flex-col items-center pointer-events-none">
+                  <svg class="w-8 h-8 text-slate-400 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                  </svg>
+                  <span class="text-xs font-bold text-red-600">Bấm để chọn ảnh chụp màn hình từ điện thoại</span>
+                  <span class="text-[11px] text-slate-400 mt-0.5">Hỗ trợ JPG, PNG, WEBP</span>
+                </div>
+              </div>
+
+              <!-- Preview ảnh tải lên -->
+              <div id="filePreviewContainer" class="hidden mt-3 p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <img id="filePreviewImage" src="#" alt="Bằng chứng" class="w-14 h-14 object-cover rounded-lg border border-slate-200">
+                  <div class="text-xs">
+                    <span class="font-bold text-slate-800 block">Đã đính kèm ảnh bằng chứng</span>
+                    <span class="text-[11px] text-emerald-600">Sẵn sàng mã hóa để gửi</span>
+                  </div>
+                </div>
+                <button type="button" id="removeFileBtn" class="text-xs text-red-600 hover:underline font-bold px-2 py-1">
+                  Xóa ảnh
+                </button>
+              </div>
+            </div>
+
+            <!-- Tùy chọn ẩn danh & số điện thoại -->
+            <div class="p-4 bg-slate-100 rounded-xl space-y-3">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="reportAnonymousCheckbox" checked class="w-4 h-4 text-red-600 rounded focus:ring-red-500">
+                <span class="text-xs font-bold text-slate-800">Gửi ẩn danh hoàn toàn (Không lưu bất kỳ thông tin cá nhân nào)</span>
+              </label>
+
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">
+                  Số điện thoại của bà con (Tùy chọn - Chỉ điền nếu bà con muốn Ban Công tác 35 phản hồi kết quả trực tiếp):
+                </label>
+                <input type="tel" id="reportPhone" placeholder="Ví dụ: 098x.xxx.xxx" class="w-full bg-white rounded-lg p-2.5 border border-slate-300 text-xs focus:ring-2 focus:ring-red-500 focus:outline-none font-mono">
+              </div>
+            </div>
+
+            <!-- Nút gửi -->
+            <button type="submit" id="reportSubmitBtn" class="w-full py-3.5 px-6 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2">
+              <span>Gửi thông tin phản ánh an toàn</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+              </svg>
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER: BẢN QUYỀN, LOGO & QUY TẮC ỨNG XỬ MẠNG XÃ HỘI
+       ========================================================================= -->
+  <footer class="bg-slate-900 text-slate-300 text-xs border-t-4 border-brandRed mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Cột 1: Đơn vị chủ quản & Logo chính thức -->
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="h-10 px-2 rounded-lg bg-white border-2 border-amber-300 flex items-center justify-center flex-shrink-0">
+              <img src="assets/logo-muong-lam.png" alt="Biểu tượng Cờ Đảng - Cờ Tổ quốc" class="h-8 w-auto object-contain">
+            </div>
+            <div class="text-white font-black text-sm uppercase leading-tight">
+              BAN CÔNG TÁC 35 <span class="whitespace-nowrap">XÃ&nbsp;MƯỜNG&nbsp;LẦM</span><br>
+              <span class="text-amber-300 text-xs font-semibold">TỈNH SƠN LA</span>
+            </div>
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed mb-3">
+            Trang thông tin tuyên truyền phục vụ nhiệm vụ chính trị, bảo vệ nền tảng tư tưởng của Đảng, đấu tranh phản bác quan điểm sai trái, thù địch theo tinh thần Nghị quyết số 35-NQ/TW của Bộ Chính trị.
+          </p>
+          <div class="text-[11px] text-slate-400 space-y-1">
+            <div>📍 Trụ sở: <span class="whitespace-nowrap">Xã&nbsp;Mường&nbsp;Lầm</span>, tỉnh Sơn La</div>
+            <div>☎️ Hotline: 0862.712.987 (Công an xã) • 0212.3836.215 (UBND xã)</div>
+            <div>✉️ Thư điện tử: ban35.muonglam@sonla.gov.vn</div>
+          </div>
+        </div>
+
+        <!-- Cột 2: Bộ Quy tắc ứng xử trên mạng xã hội -->
+        <div>
+          <div class="text-white font-black text-sm uppercase mb-3 flex items-center gap-1.5">
+            <span>🛡️</span>
+            <span>Quy Tắc Ứng Xử Trên Không Gian Mạng</span>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li class="flex items-start gap-1.5">
+              <span class="text-red-400">1.</span>
+              <span><strong>Tôn trọng và tuân thủ:</strong> Chấp hành nghiêm pháp luật Việt Nam và quy định bảo vệ an ninh mạng.</span>
+            </li>
+            <li class="flex items-start gap-1.5">
+              <span class="text-red-400">2.</span>
+              <span><strong>Lành mạnh & Trong sáng:</strong> Hành vi, ứng xử phù hợp giá trị đạo đức, văn hóa tốt đẹp của các dân tộc.</span>
+            </li>
+            <li class="flex items-start gap-1.5">
+              <span class="text-red-400">3.</span>
+              <span><strong>An toàn & Bảo mật:</strong> Tuân thủ quy định bảo vệ bí mật Nhà nước, bảo mật thông tin cá nhân.</span>
+            </li>
+            <li class="flex items-start gap-1.5">
+              <span class="text-red-400">4.</span>
+              <span><strong>Có trách nhiệm:</strong> Chịu trách nhiệm về hành vi, chia sẻ thông tin chính thống từ cơ quan có thẩm quyền.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Cột 3: Miễn trừ trách nhiệm & An ninh -->
+        <div>
+          <div class="text-white font-black text-sm uppercase mb-3 flex items-center gap-1.5">
+            <span>⚖️</span>
+            <span>Lưu Ý & Miễn Trừ Trách Nhiệm</span>
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed mb-3">
+            Mọi bài viết trên trang web đều được biên tập và định hướng theo quan điểm chính thống của Đảng và Nhà nước. Nghiêm cấm mọi hành vi sao chép, cắt ghép nhằm mục đích xuyên tạc, bôi nhọ hoặc chia rẽ khối đại đoàn kết các dân tộc.
+          </p>
+          <div class="p-3 bg-slate-800 rounded-xl border border-slate-700 text-[11px] text-amber-300">
+            🔒 Hệ thống bảo đảm an toàn dữ liệu và bảo vệ thông tin người phản ánh của 15 bản làng <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span>.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-2">
+        <div>
+          © 2026 Bản quyền thuộc Ban Công tác 35 <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span>, tỉnh Sơn La.
+        </div>
+        <div>
+          Hệ thống Thông tin Tuyên truyền & Định hướng Dư luận Cơ sở.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       BOTTOM NAVIGATION BAR TRÊN ĐIỆN THOẠI DI ĐỘNG (MOBILE BOTTOM BAR)
+       ========================================================================= -->
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 py-2 px-3 flex md:hidden items-center justify-around text-[10px] font-bold text-slate-600 shadow-lg">
+    <a href="#" class="flex flex-col items-center hover:text-red-600">
+      <span class="text-base">🏛️</span>
+      <span>Trang chủ</span>
+    </a>
+    <a href="#factcheck" class="flex flex-col items-center hover:text-red-600">
+      <span class="text-base">🛡️</span>
+      <span>Fact-Check</span>
+    </a>
+    <a href="#rolemodels" class="flex flex-col items-center hover:text-red-600">
+      <span class="text-base">🌟</span>
+      <span>Gương sáng</span>
+    </a>
+    <a href="#multimedia" class="flex flex-col items-center hover:text-red-600">
+      <span class="text-base">📻</span>
+      <span>Phát thanh</span>
+    </a>
+    <a href="#report-form" class="flex flex-col items-center text-red-600">
+      <span class="text-base">✍️</span>
+      <span>Phản ánh</span>
+    </a>
+  </div>
+
+  <!-- =========================================================================
+       MODALS: XÁC NHẬN GỬI BẢO MẬT, TRA CỨU TIẾN ĐỘ, XEM BÀI GƯƠNG SÁNG
+       ========================================================================= -->
+
+  <!-- Modal 1: Thông báo tiếp nhận phản ánh thành công kèm Mã Bí Mật -->
+  <div id="reportSuccessModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-400 text-center animate-fade-in">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+        ✓
+      </div>
+      <h3 class="text-xl font-black text-slate-900 uppercase">Tiếp Nhận Phản Ánh Thành Công!</h3>
+      <p class="text-xs text-slate-600 mt-2">
+        Ban Công tác 35 <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span>, tỉnh Sơn La chân thành cảm ơn bà con đã chung tay bảo vệ sự bình yên cho bản làng. Dữ liệu đã được mã hóa an toàn.
+      </p>
+
+      <div class="my-5 p-4 bg-slate-50 rounded-2xl border border-slate-200 text-left">
+        <div class="text-[11px] font-bold uppercase text-slate-400">MÃ TRA CỨU BẢO MẬT:</div>
+        <div id="receiptCodeEl" class="font-mono text-xl font-black text-red-600 tracking-wider">
+          PA-35ML-2026-XXXXXX
+        </div>
+        <div class="text-[11px] text-slate-500 mt-2 space-y-0.5">
+          <div>• Thời gian: <span id="receiptDateEl" class="font-semibold text-slate-700"></span></div>
+          <div>• Phân loại: <span id="receiptCategoryEl" class="font-semibold text-slate-700"></span></div>
+          <div>• Trạng thái: <span class="text-emerald-700 font-bold">Đã mã hóa & chuyển giao thẩm định</span></div>
+        </div>
+      </div>
+
+      <button id="closeSuccessModalBtn" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition">
+        Đã ghi nhớ & Đóng cửa sổ
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 2: Tra cứu phản ánh cá nhân đã gửi từ thiết bị này -->
+  <div id="myReportsModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[85vh] flex flex-col justify-between animate-fade-in">
+      <div>
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🔒</span>
+            <h3 class="font-black text-slate-900 text-base uppercase">Hộp Tra Cứu Phản Ánh Cá Nhân</h3>
+          </div>
+          <button id="closeReportsModalBtn" class="text-slate-400 hover:text-slate-600 p-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="text-xs text-slate-500 mb-4">
+          Lưu trữ riêng tư trên trình duyệt của bà con để theo dõi tiến độ xử lý của Ban Công tác 35 <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span>:
+        </p>
+
+        <div id="myReportsList" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 text-center">
+        <span class="text-[11px] text-slate-400">Dữ liệu được lưu ẩn danh trên máy cá nhân của bạn</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Đọc Toàn Bộ Câu Chuyện Gương Sáng Mường Lầm -->
+  <div id="storyModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 max-h-[90vh] overflow-hidden flex flex-col relative animate-fade-in">
+      <button id="closeStoryModalBtn" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition">
+        ✕
+      </button>
+      <div id="storyModalContent" class="overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Master JavaScript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/audio-player.js"></script>
+  <script src="js/tts.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
