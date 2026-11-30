@@ -14,7 +14,7 @@ class MuongLamAudioPlayer {
     this.duration = 240; // Giả lập thời lượng mặc định
     this.timer = null;
     this.speechUtterance = null;
-    this.podcasts = window.APP_DATA ? window.APP_DATA.multimedia.podcasts : [];
+    this.podcasts = (window.APP_DATA && window.APP_DATA.multimedia?.podcasts) || (typeof APP_DATA !== 'undefined' ? APP_DATA.multimedia?.podcasts : []);
     this.visualizerInterval = null;
     
     this.initElements();
@@ -381,7 +381,15 @@ class MuongLamAudioPlayer {
   }
 }
 
-// Khởi tạo player khi DOM sẵn sàng
-document.addEventListener('DOMContentLoaded', () => {
-  window.muongLamAudioPlayer = new MuongLamAudioPlayer();
-});
+// Khởi tạo player an toàn ngay khi DOM sẵn sàng hoặc đã nạp xong
+function initMuongLamAudioPlayer() {
+  if (!window.muongLamAudioPlayer) {
+    window.muongLamAudioPlayer = new MuongLamAudioPlayer();
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMuongLamAudioPlayer);
+} else {
+  initMuongLamAudioPlayer();
+}

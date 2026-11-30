@@ -84,11 +84,23 @@ html.large-text span {
 }
 
 html.large-text .text-xs {
-  font-size: 0.925rem !important;
+  font-size: 0.95rem !important;
 }
 
 html.large-text .text-sm {
-  font-size: 1rem !important;
+  font-size: 1.05rem !important;
+}
+
+html.large-text .text-\[10px\],
+html.large-text .text-\[11px\] {
+  font-size: 0.85rem !important;
+}
+
+html.large-text input,
+html.large-text select,
+html.large-text textarea,
+html.large-text button {
+  font-size: 1.05rem !important;
 }
 
 /* ==========================================================================

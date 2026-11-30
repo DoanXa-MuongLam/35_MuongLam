@@ -16,6 +16,15 @@ class MuongLamTTS {
   }
 
   initFloatingBar() {
+    if (document.getElementById('ttsFloatingBar')) {
+      this.floatingBar = document.getElementById('ttsFloatingBar');
+      return;
+    }
+    if (!document.body) {
+      document.addEventListener('DOMContentLoaded', () => this.initFloatingBar());
+      return;
+    }
+
     // Tạo thanh điều khiển đọc nổi ở đáy màn hình khi kích hoạt đọc bài
     const bar = document.createElement('div');
     bar.id = 'ttsFloatingBar';
@@ -48,9 +57,9 @@ class MuongLamTTS {
     this.floatingBar = bar;
 
     // Gắn sự kiện các nút trên thanh nổi
-    document.getElementById('ttsTogglePlayBtn').addEventListener('click', () => this.togglePause());
-    document.getElementById('ttsSpeedBtn').addEventListener('click', () => this.cycleSpeed());
-    document.getElementById('ttsStopBtn').addEventListener('click', () => this.stop());
+    document.getElementById('ttsTogglePlayBtn')?.addEventListener('click', () => this.togglePause());
+    document.getElementById('ttsSpeedBtn')?.addEventListener('click', () => this.cycleSpeed());
+    document.getElementById('ttsStopBtn')?.addEventListener('click', () => this.stop());
   }
 
   speak(text, sourceBtn = null, title = "Đang đọc bản tin...") {
@@ -170,7 +179,15 @@ class MuongLamTTS {
   }
 }
 
-// Khởi tạo TTS khi DOM sẵn sàng
-document.addEventListener('DOMContentLoaded', () => {
-  window.muongLamTTS = new MuongLamTTS();
-});
+// Khởi tạo TTS an toàn ngay khi DOM sẵn sàng hoặc đã nạp xong
+function initMuongLamTTS() {
+  if (!window.muongLamTTS) {
+    window.muongLamTTS = new MuongLamTTS();
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMuongLamTTS);
+} else {
+  initMuongLamTTS();
+}

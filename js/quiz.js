@@ -5,7 +5,7 @@
 
 class MuongLamQuiz {
   constructor() {
-    this.questions = window.APP_DATA ? window.APP_DATA.quizQuestions : [];
+    this.questions = (window.APP_DATA && window.APP_DATA.quizQuestions) || (typeof APP_DATA !== 'undefined' ? APP_DATA.quizQuestions : []);
     this.currentIndex = 0;
     this.score = 0;
     this.userAnswers = [];
@@ -143,7 +143,7 @@ class MuongLamQuiz {
           ${isPerfect ? 'XUẤT SẮC: BẢN LĨNH BẢO VỆ BẢN LÀNG!' : 'HOÀN THÀNH BÀI TRẮC NGHIỆM!'}
         </h3>
         <p class="text-slate-600 text-sm max-w-md mx-auto mb-4">
-          Bà con đã trả lời đúng <strong class="text-red-600 font-extrabold text-base">${this.score}/${total}</strong> câu hỏi tình huống thực tế tại <span class="whitespace-nowrap">Mường&nbsp;Lầm</span>.
+          Bà con đã trả lời đúng <strong class="text-red-600 font-extrabold text-base">${this.score}/${total}</strong> câu hỏi tình huống thực tế tại <span class='whitespace-nowrap'>Mường&nbsp;Lầm</span>.
         </p>
 
         <!-- Huy hiệu số danh dự -->
@@ -154,7 +154,7 @@ class MuongLamQuiz {
           <div>
             <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Chứng nhận danh dự</div>
             <div class="font-bold text-slate-800 text-sm">CÔNG DÂN SỐ GƯƠNG MẪU BẢN LÀNG</div>
-            <div class="text-[11px] text-slate-500">Ban Công tác 35 <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span> biểu dương</div>
+            <div class="text-[11px] text-slate-500">Ban Công tác 35 <span class='whitespace-nowrap'>xã&nbsp;Mường&nbsp;Lầm</span> biểu dương</div>
           </div>
         </div>
 
@@ -177,6 +177,15 @@ class MuongLamQuiz {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  window.muongLamQuiz = new MuongLamQuiz();
-});
+// Khởi tạo Quiz an toàn ngay khi DOM sẵn sàng hoặc đã nạp xong
+function initMuongLamQuiz() {
+  if (!window.muongLamQuiz) {
+    window.muongLamQuiz = new MuongLamQuiz();
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMuongLamQuiz);
+} else {
+  initMuongLamQuiz();
+}

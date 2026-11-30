@@ -8,19 +8,31 @@
 
 class MuongLamApp {
   constructor() {
-    this.data = window.APP_DATA || {};
+    this.data = (typeof window !== 'undefined' && window.APP_DATA) || (typeof APP_DATA !== 'undefined' ? APP_DATA : {});
     this.currentLang = 'vi'; // 'vi' | 'thai' | 'hmong'
-    this.isLargeText = localStorage.getItem('ml_large_text') === 'true';
+    try {
+      this.isLargeText = localStorage.getItem('ml_large_text') === 'true';
+    } catch (e) {
+      this.isLargeText = false;
+    }
     this.factCheckCategory = 'all';
     this.roleModelEthnic = 'all';
     this.villageFilter = 'all';
     this.searchQuery = '';
-    this.userReports = JSON.parse(localStorage.getItem('ml_user_reports') || '[]');
+    this.villageSearchQuery = '';
+    try {
+      this.userReports = JSON.parse(localStorage.getItem('ml_user_reports') || '[]');
+    } catch (e) {
+      this.userReports = [];
+    }
 
     this.init();
   }
 
   init() {
+    if (!this.data.factChecks && typeof window !== 'undefined' && window.APP_DATA) {
+      this.data = window.APP_DATA;
+    }
     this.applyAccessibilitySettings();
     this.bindGlobalEvents();
     this.populateVillageDropdown();
@@ -50,7 +62,9 @@ class MuongLamApp {
 
   toggleFontSize() {
     this.isLargeText = !this.isLargeText;
-    localStorage.setItem('ml_large_text', this.isLargeText);
+    try {
+      localStorage.setItem('ml_large_text', this.isLargeText);
+    } catch (e) {}
     this.applyAccessibilitySettings();
     this.showToast(this.isLargeText ? 'Đã bật chế độ Chữ cỡ lớn cho người cao tuổi' : 'Đã về cỡ chữ chuẩn');
   }
@@ -68,6 +82,11 @@ class MuongLamApp {
     });
 
     this.renderFactChecks();
+    if (window.muongLamAudioPlayer) {
+      if (lang === 'thai') window.muongLamAudioPlayer.loadPodcast(1, false);
+      else if (lang === 'hmong') window.muongLamAudioPlayer.loadPodcast(2, false);
+      else if (lang === 'vi') window.muongLamAudioPlayer.loadPodcast(0, false);
+    }
     const langNames = { vi: 'Tiếng Phổ thông', thai: 'Tiếng Thái (Thài)', hmong: 'Tiếng Mông (Hmoob)' };
     this.showToast(`Đã chuyển hiển thị: ${langNames[lang] || lang}`);
   }
@@ -87,23 +106,27 @@ class MuongLamApp {
     // Mobile Drawer Menu
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
     const closeDrawerBtn = document.getElementById('closeDrawerBtn');
 
-    mobileMenuBtn?.addEventListener('click', () => {
+    const openDrawer = () => {
       mobileDrawer?.classList.remove('translate-x-full');
       mobileDrawer?.classList.add('translate-x-0');
-    });
+      mobileDrawerBackdrop?.classList.remove('hidden');
+    };
 
-    closeDrawerBtn?.addEventListener('click', () => {
+    const closeDrawer = () => {
       mobileDrawer?.classList.add('translate-x-full');
       mobileDrawer?.classList.remove('translate-x-0');
-    });
+      mobileDrawerBackdrop?.classList.add('hidden');
+    };
+
+    mobileMenuBtn?.addEventListener('click', openDrawer);
+    closeDrawerBtn?.addEventListener('click', closeDrawer);
+    mobileDrawerBackdrop?.addEventListener('click', closeDrawer);
 
     document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileDrawer?.classList.add('translate-x-full');
-        mobileDrawer?.classList.remove('translate-x-0');
-      });
+      link.addEventListener('click', closeDrawer);
     });
 
     // Tìm kiếm nhanh
@@ -118,7 +141,7 @@ class MuongLamApp {
     // Tìm kiếm riêng cho 15 bản Zalo
     const villageSearchInput = document.getElementById('villageSearchInput');
     villageSearchInput?.addEventListener('input', (e) => {
-      this.searchQuery = e.target.value.trim().toLowerCase();
+      this.villageSearchQuery = e.target.value.trim().toLowerCase();
       this.renderVillageZaloGroups();
     });
 
@@ -163,6 +186,27 @@ class MuongLamApp {
       document.getElementById('storyModal')?.classList.add('hidden');
       window.muongLamTTS?.stop();
     });
+
+    // Đóng modals khi bấm vào nền tối bên ngoài (Backdrop click)
+    ['storyModal', 'myReportsModal', 'reportSuccessModal'].forEach(modalId => {
+      const modal = document.getElementById(modalId);
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          window.muongLamTTS?.stop();
+        }
+      });
+    });
+
+    // Đóng modals khi nhấn phím Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['storyModal', 'myReportsModal', 'reportSuccessModal'].forEach(modalId => {
+          document.getElementById(modalId)?.classList.add('hidden');
+        });
+        window.muongLamTTS?.stop();
+      }
+    });
   }
 
   // NẠP DANH SÁCH 15 BẢN VÀO DROPDOWN BIỂU MẪU PHẢN ÁNH
@@ -197,7 +241,7 @@ class MuongLamApp {
   renderPoliceCommanders() {
     const mainContainer = document.getElementById('policeCommandersList');
     const quickContainer = document.getElementById('quickPoliceList');
-    const commanders = this.data.policeCommanders || [];
+    const commanders = (this.data && this.data.policeCommanders) || (window.APP_DATA && window.APP_DATA.policeCommanders) || [];
 
     if (mainContainer && commanders.length > 0) {
       mainContainer.innerHTML = commanders.map((cmd, idx) => `
@@ -292,10 +336,13 @@ class MuongLamApp {
   // 3. HIỂN THỊ DANH BẠ ĐƯỜNG DÂY NÓNG CÔNG KHAI
   renderHotlines() {
     const container = document.getElementById('hotlinesList');
-    if (!container || !this.data.hotlines) return;
+    if (!container) return;
+
+    const allHotlines = (this.data && this.data.hotlines) || (window.APP_DATA && window.APP_DATA.hotlines) || [];
+    if (allHotlines.length === 0) return;
 
     // Hiển thị các cơ quan Đảng ủy - UBND - Ban 35 - An ninh mạng (bỏ thẻ công an cũ vì đã có khu vực Chỉ huy Công an riêng)
-    const list = this.data.hotlines.filter(h => h.id !== 'ca-xa');
+    const list = allHotlines.filter(h => h.id !== 'ca-xa');
 
     container.innerHTML = list.map(h => `
       <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
@@ -334,11 +381,14 @@ class MuongLamApp {
   // 4. HIỂN THỊ KHU VỰC 1: FACT-CHECK (TIN ĐỒN VS SỰ THẬT)
   renderFactChecks() {
     const container = document.getElementById('factCheckList');
-    if (!container || !this.data.factChecks) return;
+    if (!container) return;
 
-    let list = this.data.factChecks;
+    const allChecks = (this.data && this.data.factChecks) || (window.APP_DATA && window.APP_DATA.factChecks) || [];
+    if (!allChecks || allChecks.length === 0) return;
 
-    if (this.factCheckCategory !== 'all') {
+    let list = allChecks;
+
+    if (this.factCheckCategory && this.factCheckCategory !== 'all') {
       list = list.filter(item => item.category === this.factCheckCategory);
     }
 
@@ -489,7 +539,7 @@ class MuongLamApp {
           <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <span class="flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              Đã thẩm định bởi Ban Công tác 35 <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span>, tỉnh Sơn La
+              Đã thẩm định bởi Ban Công tác 35 <span class='whitespace-nowrap'>xã&nbsp;Mường&nbsp;Lầm</span>, tỉnh Sơn La
             </span>
             <span class="font-mono">${item.views} lượt xem</span>
           </div>
@@ -500,7 +550,8 @@ class MuongLamApp {
     container.querySelectorAll('.tts-read-fc-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const id = e.currentTarget.getAttribute('data-id');
-        const item = this.data.factChecks.find(x => x.id === id);
+        const factList = (this.data && this.data.factChecks) || (window.APP_DATA && window.APP_DATA.factChecks) || [];
+        const item = factList.find(x => x.id === id);
         if (item) {
           const readContent = `Cảnh báo từ Ban Công tác 35 xã Mường Lầm, tỉnh Sơn La. ${item.title}. Về tin đồn: ${item.rumor.content}. Sự thật chính thống khẳng định: ${item.truth.content}. Lời khuyên cho bà con: ${item.truth.advice.join('. ')}`;
           window.muongLamTTS?.speak(readContent, e.currentTarget, item.title);
@@ -529,9 +580,12 @@ class MuongLamApp {
   // 5. HIỂN THỊ KHU VỰC 2: GƯƠNG SÁNG MƯỜNG LẦM
   renderRoleModels() {
     const container = document.getElementById('roleModelList');
-    if (!container || !this.data.roleModels) return;
+    if (!container) return;
 
-    let list = this.data.roleModels;
+    const allModels = (this.data && this.data.roleModels) || (window.APP_DATA && window.APP_DATA.roleModels) || [];
+    if (!allModels || allModels.length === 0) return;
+
+    let list = allModels;
 
     if (this.roleModelEthnic !== 'all') {
       list = list.filter(item => item.ethnic === this.roleModelEthnic);
@@ -612,7 +666,8 @@ class MuongLamApp {
     container.querySelectorAll('.tts-read-story-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const id = e.currentTarget.getAttribute('data-id');
-        const item = this.data.roleModels.find(x => x.id === id);
+        const roleModelsList = (this.data && this.data.roleModels) || (window.APP_DATA && window.APP_DATA.roleModels) || [];
+        const item = roleModelsList.find(x => x.id === id);
         if (item) {
           const content = `Gương sáng Mường Lầm: ${item.title}. ${item.excerpt}. ${item.details}`;
           window.muongLamTTS?.speak(content, e.currentTarget, item.heroName);
@@ -622,7 +677,8 @@ class MuongLamApp {
   }
 
   openStoryModal(id) {
-    const item = this.data.roleModels.find(x => x.id === id);
+    const roleModelsList = (this.data && this.data.roleModels) || (window.APP_DATA && window.APP_DATA.roleModels) || [];
+    const item = roleModelsList.find(x => x.id === id);
     if (!item) return;
 
     const modal = document.getElementById('storyModal');
@@ -664,7 +720,7 @@ class MuongLamApp {
           <button id="modalTTSBtn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs flex items-center gap-2">
             <span>🔊 Nghe giọng đọc bài viết</span>
           </button>
-          <span class="text-xs text-slate-400">Ban Công tác 35 <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span> ghi nhận</span>
+          <span class="text-xs text-slate-400">Ban Công tác 35 <span class='whitespace-nowrap'>xã&nbsp;Mường&nbsp;Lầm</span> ghi nhận</span>
         </div>
       </div>
     `;
@@ -680,9 +736,12 @@ class MuongLamApp {
   // 6. HIỂN THỊ KHU VỰC 3: INFOGRAPHIC
   renderInfographics() {
     const container = document.getElementById('infographicList');
-    if (!container || !this.data.multimedia?.infographics) return;
+    if (!container) return;
 
-    container.innerHTML = this.data.multimedia.infographics.map(info => `
+    const infos = (this.data && this.data.multimedia?.infographics) || (window.APP_DATA && window.APP_DATA.multimedia?.infographics) || [];
+    if (!infos || infos.length === 0) return;
+
+    container.innerHTML = infos.map(info => `
       <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
@@ -747,16 +806,18 @@ class MuongLamApp {
   // 7. HIỂN THỊ KHU VỰC 4: ĐẦY ĐỦ 15 BẢN HÀNH CHÍNH XÃ MƯỜNG LẦM
   renderVillageZaloGroups() {
     const container = document.getElementById('villageZaloList');
-    if (!container || !this.data.villageZaloGroups) return;
+    if (!container) return;
 
-    let list = this.data.villageZaloGroups;
+    let list = (this.data && this.data.villageZaloGroups) || (window.APP_DATA && window.APP_DATA.villageZaloGroups) || [];
+    if (!list || list.length === 0) return;
 
-    if (this.searchQuery) {
+    const query = this.villageSearchQuery || this.searchQuery;
+    if (query) {
       list = list.filter(v => 
-        v.village.toLowerCase().includes(this.searchQuery) ||
-        v.groupName.toLowerCase().includes(this.searchQuery) ||
-        v.ethnic.toLowerCase().includes(this.searchQuery) ||
-        v.inCharge.toLowerCase().includes(this.searchQuery)
+        v.village.toLowerCase().includes(query) ||
+        v.groupName.toLowerCase().includes(query) ||
+        v.ethnic.toLowerCase().includes(query) ||
+        v.inCharge.toLowerCase().includes(query)
       );
     }
 
@@ -915,12 +976,15 @@ class MuongLamApp {
         platform: platform,
         content: content,
         isAnonymous: isAnonymous,
+        phone: isAnonymous ? 'Đã ẩn danh tuyệt đối' : (phone ? phone.slice(0, 3) + '****' + phone.slice(-3) : 'Không cung cấp'),
         status: 'Đã tiếp nhận bí mật',
-        statusDesc: 'Hệ thống đã mã hóa phản ánh và chuyển giao Tổ thẩm định Ban Công tác 35 <span class="whitespace-nowrap">xã&nbsp;Mường&nbsp;Lầm</span> xử lý.'
+        statusDesc: "Hệ thống đã mã hóa phản ánh và chuyển giao Tổ thẩm định Ban Công tác 35 <span class='whitespace-nowrap'>xã&nbsp;Mường&nbsp;Lầm</span> xử lý."
       };
 
       this.userReports.unshift(newReport);
-      localStorage.setItem('ml_user_reports', JSON.stringify(this.userReports));
+      try {
+        localStorage.setItem('ml_user_reports', JSON.stringify(this.userReports));
+      } catch (e) {}
 
       const form = document.getElementById('reportForm');
       if (form) form.reset();
@@ -1014,6 +1078,33 @@ class MuongLamApp {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  window.muongLamApp = new MuongLamApp();
-});
+// Khởi tạo App an toàn ngay khi DOM sẵn sàng hoặc đã nạp xong
+function initMuongLamApp() {
+  if (!window.muongLamApp) {
+    window.muongLamApp = new MuongLamApp();
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMuongLamApp);
+} else {
+  initMuongLamApp();
+}
+
+// Global fallback helpers cho các thuộc tính onclick trong HTML
+window.copyPhoneNumber = function(phone, name) {
+  if (window.muongLamApp) {
+    window.muongLamApp.copyPhoneNumber(phone, name);
+  } else {
+    navigator.clipboard?.writeText(phone.replace(/\./g, ''));
+    alert(`Đã sao chép số điện thoại ${name}: ${phone}`);
+  }
+};
+
+window.downloadInfographic = function(title) {
+  if (window.muongLamApp) {
+    window.muongLamApp.downloadInfographic(title);
+  } else {
+    alert(`Đang tải tờ rơi tuyên truyền: ${title}`);
+  }
+};
